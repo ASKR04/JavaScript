@@ -23,7 +23,8 @@ Each project in this repository is designed to be useful, documented, and struct
 
 | Project | Phase | Date | Engineering evidence | Review |
 | --- | --- | --- | --- | --- |
-| TraceRelay | Version-two local handoff contract | 2026-10-28 | Pre-transfer EventWeave validation, exact protected-payload disclosure, explicit confirmation state, cancellation, and recoverable retry | Atlas branch `codex/atlas-tracerelay-v2-local-handoff`; November review pending |
+| IncidentLens | Synthetic import boundary | 2026-10-29 | Bounded default-deny JSON parsing, synthetic-only ticket identifiers, timestamp and enum validation, sensitive/unknown-field rejection, cross-record reference checks, and focused tests | [PR #32](https://github.com/ASKR04/JavaScript/pull/32) |
+| TraceRelay | Version-two local handoff contract | 2026-10-28 | Pre-transfer EventWeave validation, exact protected-payload disclosure, explicit confirmation state, cancellation, and recoverable retry | [PR #30](https://github.com/ASKR04/JavaScript/pull/30) merged into `nov_release` |
 | TraceRelay | Version-one promotion | 2026-10-27 | Frozen October release audit, repository-wide quality checks, production dependency review, HTTP/browser regression, and promotion | [PR #28](https://github.com/ASKR04/JavaScript/pull/28) merged into `main` |
 | IncidentLens | Evidence foundation | 2026-10-28 | Synthetic ticket/trace/log/change/ownership contracts, deterministic earliest-abnormal correlation, topology-backed location, citations, confidence, missing evidence, fixtures, and tests | [PR #31](https://github.com/ASKR04/JavaScript/pull/31) merged into `nov_release` |
 | TraceRelay | Version-one closeout | 2026-10-26 | Completed scope checklist, success/failure browser regression, keyboard review, JSON/NDJSON download confirmation, 390 × 844 containment, clean logs, and retrospective | Lumen branch `codex/lumen-tracerelay-closeout-review`; review pending |
