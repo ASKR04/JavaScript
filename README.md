@@ -23,6 +23,7 @@ Each project in this repository is designed to be useful, documented, and struct
 
 | Project | Phase | Date | Engineering evidence | Review |
 | --- | --- | --- | --- | --- |
+| TraceRelay | Version-two confirmation and local browser handoff | 2026-10-28 | Exact disclosure UI, explicit confirmation, strict-origin readiness and parser acknowledgement, cancellation, recoverable failures, responsive layout, and retained JSON/NDJSON fallback | Lumen branch `codex/lumen-tracerelay-v2-confirmation-ui`; November review pending |
 | IncidentLens | Synthetic import boundary | 2026-10-29 | Bounded default-deny JSON parsing, synthetic-only ticket identifiers, timestamp and enum validation, sensitive/unknown-field rejection, cross-record reference checks, and focused tests | [PR #32](https://github.com/ASKR04/JavaScript/pull/32) |
 | TraceRelay | Version-two local handoff contract | 2026-10-28 | Pre-transfer EventWeave validation, exact protected-payload disclosure, explicit confirmation state, cancellation, and recoverable retry | [PR #30](https://github.com/ASKR04/JavaScript/pull/30) merged into `nov_release` |
 | TraceRelay | Version-one promotion | 2026-10-27 | Frozen October release audit, repository-wide quality checks, production dependency review, HTTP/browser regression, and promotion | [PR #28](https://github.com/ASKR04/JavaScript/pull/28) merged into `main` |
