@@ -54,3 +54,19 @@ npm run build
 The current locked dependency graph reports zero known npm audit vulnerabilities. TraceRelay uses Vitest 5 and Vite 7.3.7, including the fixed Windows development-server boundary.
 
 See [architecture.md](./docs/architecture.md) for the approved boundaries and current data flow.
+
+### Browser regression
+
+From the repository root, install and build both apps, install the test browser, and run the regression:
+
+```bash
+npm --prefix eventweave ci
+npm --prefix eventweave run build
+npm --prefix tracerelay ci
+npm --prefix tracerelay run build
+cd tracerelay
+npx playwright install chromium
+npm run test:browser
+```
+
+The tests start production previews on loopback ports 4174 and 4175. They cover narrow-screen disclosure, cancellation before transfer, acknowledgement of the imported synthetic trace, and manual JSON and NDJSON import after a simulated blocked popup. The Project quality workflow runs the same suite.

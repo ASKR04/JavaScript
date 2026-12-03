@@ -90,3 +90,16 @@ jobs:
 
       - name: Build project
         run: npm run build --if-present
+
+      - name: Build EventWeave for TraceRelay browser tests
+        if: matrix.project == 'tracerelay'
+        working-directory: eventweave
+        run: npm ci && npm run build
+
+      - name: Install Chromium for TraceRelay browser tests
+        if: matrix.project == 'tracerelay'
+        run: npx playwright install --with-deps chromium
+
+      - name: Test TraceRelay browser handoff
+        if: matrix.project == 'tracerelay'
+        run: npm run test:browser
