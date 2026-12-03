@@ -83,3 +83,7 @@ The initial fixture remains only as a clearly labelled sample before the first r
 - **Lumen:** capture review, recording controls, export workflow, explicit handoff confirmation, strict-origin browser acknowledgement, demo journey, accessibility, responsive behavior, browser review, and integration documentation. The workflow intentionally excludes automatic capture, remote upload, and trace retrieval.
 
 Version-one scope and final verification are recorded in [closeout.md](./closeout.md).
+
+## Two-app browser regression
+
+Playwright starts the built applications on separate loopback origins and exercises the real popup and message flow. The fallback test simulates a browser denying the popup, then downloads both reviewed formats and feeds them through EventWeave's primary file input. Both paths assert that the expected failure event appears in the six-event timeline.
