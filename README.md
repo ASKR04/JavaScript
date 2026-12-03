@@ -23,6 +23,8 @@ Each project in this repository is designed to be useful, documented, and struct
 
 | Project | Phase | Date | Engineering evidence | Review |
 | --- | --- | --- | --- | --- |
+| IncidentLens | Local import workflow | 2026-10-29 | Explicit local JSON selection, bounded validation before correlation, complete issue disclosure, cancel/retry recovery, unchanged-investigation safety, and responsive accessible states | Quinn branch `codex/quinn-incidentlens-local-import` |
+| IncidentLens | Investigation workflow | 2026-10-28 | Responsive ownership path, filterable evidence timeline, selected citation details, confidence and missing-evidence disclosure, triage-not-diagnosis language, and review-gated local report | Included in Quinn's local import workflow |
 | TraceRelay | Version-two confirmation and local browser handoff | 2026-10-28 | Exact disclosure UI, explicit confirmation, strict-origin readiness and parser acknowledgement, cancellation, recoverable failures, responsive layout, and retained JSON/NDJSON fallback | Lumen branch `codex/lumen-tracerelay-v2-confirmation-ui`; November review pending |
 | IncidentLens | Synthetic import boundary | 2026-10-29 | Bounded default-deny JSON parsing, synthetic-only ticket identifiers, timestamp and enum validation, sensitive/unknown-field rejection, cross-record reference checks, and focused tests | [PR #32](https://github.com/ASKR04/JavaScript/pull/32) |
 | TraceRelay | Version-two local handoff contract | 2026-10-28 | Pre-transfer EventWeave validation, exact protected-payload disclosure, explicit confirmation state, cancellation, and recoverable retry | [PR #30](https://github.com/ASKR04/JavaScript/pull/30) merged into `nov_release` |
