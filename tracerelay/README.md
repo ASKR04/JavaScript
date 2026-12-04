@@ -30,6 +30,16 @@ Atlas's first core increment now provides the non-visual recording boundary behi
 
 No recording occurs automatically. Starting a new capture clears the prior generated journey, the user chooses one synthetic outcome, and export remains unavailable until that capture is explicitly stopped.
 
+## If EventWeave cannot open
+
+Keep the stopped capture open so you can use the same reviewed data. If your browser blocks the popup, you can allow it and choose **Retry local handoff**, or move the trace manually:
+
+1. In TraceRelay, choose **Download reviewed JSON** or **Download reviewed NDJSON**.
+2. Open EventWeave separately and choose **Select or drop a trace**.
+3. Select the file you just downloaded. EventWeave reads and validates it in the browser.
+
+To try the fallback with the public demo, choose **Start new capture**, **Run failure journey**, then **Stop and review**. After manually importing either file format, EventWeave shows six events, including **Profile update failed: service unavailable**.
+
 ## Version two boundary
 
 The v2 flow prepares a local-only handoff message from a stopped capture and validates it with EventWeave's production parser before it can be confirmed. The visible disclosure includes exact event content and protected attributes, byte and event counts, actors, event types, and counts for fields removed or masked before transfer. Preparation has no side effect. After explicit confirmation, TraceRelay opens EventWeave at an exact origin, waits for a matching readiness message, transfers the protected JSON with `postMessage`, and completes only after EventWeave independently parses and acknowledges it. Foreign origins, unrelated windows, and mismatched handoff IDs are ignored. Cancellation closes a pending tab; timeout, blocked-popup, and parser failures retain the reviewed payload for retry. JSON and NDJSON downloads remain available throughout.
