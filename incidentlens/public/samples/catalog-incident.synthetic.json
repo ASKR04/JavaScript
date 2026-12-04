@@ -1,0 +1,35 @@
+{
+  "ticket": {
+    "id": "INC-SYN-1043",
+    "title": "Catalog cards stay blank after a filter is applied",
+    "reportedAt": "2026-10-29T15:05:00.000Z",
+    "affectedService": "catalog-web",
+    "customerImpact": "Synthetic shoppers cannot see filtered items.",
+    "symptoms": ["Results area stays blank after applying a filter"]
+  },
+  "spans": [
+    {
+      "traceId": "trace-syn-catalog-01",
+      "spanId": "span-catalog-query",
+      "service": "catalog-api",
+      "operation": "GET /catalog",
+      "startedAt": "2026-10-29T15:03:10.000Z",
+      "durationMs": 42,
+      "outcome": "success",
+      "statusCode": 200
+    }
+  ],
+  "logs": [
+    {
+      "id": "log-catalog-blank",
+      "service": "catalog-web",
+      "timestamp": "2026-10-29T15:03:10.050Z",
+      "level": "warn",
+      "message": "Synthetic results list was empty after the filter changed",
+      "traceId": "trace-syn-catalog-01"
+    }
+  ],
+  "deployments": [],
+  "configChanges": [],
+  "ownership": []
+}

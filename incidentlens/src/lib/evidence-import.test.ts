@@ -1,10 +1,29 @@
 import { describe, expect, it } from "vitest";
 import { syntheticCheckoutIncident } from "../fixtures/synthetic-checkout-incident";
+import incompleteIncidentJson from "../../public/samples/catalog-incident.synthetic.json?raw";
+import { correlateIncident } from "./correlation";
 import { parseSyntheticIncidentJson } from "./evidence-import";
 
 const fixtureJson = () => JSON.stringify(syntheticCheckoutIncident);
 
 describe("parseSyntheticIncidentJson", () => {
+  it("keeps a valid but inconclusive fixture at insufficient evidence", () => {
+    const imported = parseSyntheticIncidentJson(incompleteIncidentJson);
+    if (!imported.ok) throw new Error(JSON.stringify(imported.issues));
+
+    const result = correlateIncident(imported.bundle);
+    expect(result.ticketId).toBe("INC-SYN-1043");
+    expect(result.location).toBe("insufficient-evidence");
+    expect(result.earliestAbnormal).toBeUndefined();
+    expect(result.confidence).toMatchObject({ level: "low", score: 0 });
+    expect(result.citations.map(({ source, recordId }) => [source, recordId])).toEqual([
+      ["ticket", "INC-SYN-1043"],
+    ]);
+    expect(result.missingEvidence.map(({ source }) => source)).toEqual([
+      "deployment", "config", "ownership",
+    ]);
+  });
+
   it("validates and normalizes a bounded public synthetic evidence bundle", () => {
     const raw = structuredClone(syntheticCheckoutIncident) as { ticket: { title: string } } & typeof syntheticCheckoutIncident;
     raw.ticket.title = `  ${raw.ticket.title}  `;
